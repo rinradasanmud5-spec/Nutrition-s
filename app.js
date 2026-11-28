@@ -159,3 +159,13 @@ document.addEventListener('visibilitychange', () => { if(document.visibilityStat
 setInterval(() => { if(document.visibilityState === 'visible' && currentMainTab !== 'entry') pullFromCloud(false, true); }, 20000);
 renderDashboard();
 pullFromCloud(false, false);
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (!isIOS) {
+  document.querySelectorAll('.native-date-input').forEach(inp => {
+    inp.addEventListener('click', function() {
+      if (typeof this.showPicker === 'function') {
+        try { this.showPicker(); } catch(e) {}
+      }
+    });
+  });
+}
